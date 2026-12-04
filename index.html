@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ContaFlow AI | Automatización contable</title>
+<style>
+:root{--navy:#102b46;--navy2:#183d5d;--gold:#d5b95e;--bg:#f3f6fa;--ink:#172536;--muted:#64748b;--line:#e2e8f0;--white:#fff;--green:#16835d}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:12px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:23px}
+.brand h1{font-size:21px;margin:0}.brand small{color:#d5b95e;letter-spacing:1.5px;font-size:10px}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav button{border:1px solid #496178;background:transparent;color:white;padding:9px 13px;border-radius:9px;cursor:pointer}nav button.active,nav button:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+main{max-width:1180px;margin:28px auto;padding:0 20px}.hero{background:linear-gradient(120deg,#102b46,#214d70);color:white;padding:32px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.hero h2{font-size:clamp(26px,4vw,38px);margin:0 0 10px}.hero p{max-width:650px;color:#d9e5ef;line-height:1.6;margin:0}.hero .tag{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:1.5px}.hero-icon{font-size:68px;color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0}.card,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #183d5d0a}.card .ico{font-size:28px}.card h3{margin:12px 0 6px}.card p,.muted{color:var(--muted);font-size:14px;line-height:1.5}.section{display:none}.section.active{display:block}.section-title{margin:4px 0 5px;font-size:26px}.section-desc{color:var(--muted);margin:0 0 20px}
+.panel{margin:16px 0}.panel h3{margin:0 0 12px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.upload{border:2px dashed #b8c6d5;border-radius:13px;padding:22px;text-align:center;background:#f9fbfd;flex:1;min-width:230px}.upload input{max-width:100%;margin-top:12px}.btn{background:var(--navy);color:white;border:0;padding:11px 16px;border-radius:9px;cursor:pointer;font-weight:600}.btn.gold{background:var(--gold);color:var(--navy)}.btn.secondary{background:#e8eef4;color:var(--navy)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.note{background:#fff8df;border-left:4px solid var(--gold);padding:12px 14px;border-radius:8px;color:#5e5127;font-size:13px;line-height:1.5;margin:14px 0}
+.status{font-size:13px;color:var(--muted);margin-top:10px;min-height:18px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:700px}th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line)}th{background:#f5f8fb;color:#40536a;position:sticky;top:0}td input{width:100%;min-width:75px;border:1px solid #dce4ec;border-radius:5px;padding:6px;font:inherit}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}.kpi{background:white;border:1px solid var(--line);padding:17px;border-radius:13px}.kpi span{font-size:12px;color:var(--muted)}.kpi strong{display:block;font-size:24px;color:var(--navy);margin-top:7px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.chartbox{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;min-height:270px}.chartbox canvas{max-height:230px}
+footer{text-align:center;color:#8090a1;padding:30px 15px;font-size:12px}
+@media(max-width:600px){header{padding:15px}nav button{font-size:12px;padding:8px}.hero{padding:23px}.hero-icon{display:none}main{padding:0 13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">C</div><div><h1>ContaFlow AI</h1><small>SMART ACCOUNTING SOLUTIONS</small></div></div>
+ <nav>
+  <button class="active" data-tab="inicio">Inicio</button>
+  <button data-tab="facturas">Facturas PDF</button>
+  <button data-tab="dashboard">Dashboard</button>
+  <button data-tab="bancos">Estados de cuenta</button>
+ </nav>
+</header>
+<main>
+<section id="inicio" class="section active">
+ <div class="hero"><div><div class="tag">AUTOMATIZACIÓN CONTABLE INTELIGENTE</div><h2>Automatiza. Analiza. Decide.</h2><p>Transforma documentos contables en información organizada. Extrae datos de facturas, analiza tus finanzas y organiza movimientos bancarios desde un solo lugar.</p></div><div class="hero-icon">▥</div></div>
+ <div class="cards">
+  <article class="card"><div class="ico">📄</div><h3>Extractor de facturas</h3><p>Lee archivos PDF y organiza emisor, RFC, fecha, subtotal, IVA, total y concepto.</p><button class="btn" onclick="showTab('facturas')">Abrir aplicación</button></article>
+  <article class="card"><div class="ico">📊</div><h3>Dashboard financiero</h3><p>Consulta indicadores y gráficas a partir de los datos exportados a Excel.</p><button class="btn" onclick="showTab('dashboard')">Abrir aplicación</button></article>
+  <article class="card"><div class="ico">🏦</div><h3>Extractor bancario</h3><p>Organiza fechas, conceptos, cargos, abonos y saldos de estados de cuenta.</p><button class="btn" onclick="showTab('bancos')">Abrir aplicación</button></article>
+ </div>
+ <div class="note"><b>Privacidad:</b> esta demostración procesa los documentos en tu navegador. No cargues estados de cuenta reales en una página pública o compartida; utiliza archivos de prueba para tu presentación.</div>
+</section>
+
+<section id="facturas" class="section">
+ <h2 class="section-title">Extractor de facturas PDF a Excel</h2><p class="section-desc">Carga una o varias facturas PDF. El sistema intentará identificar los campos y te permitirá revisar los resultados antes de exportarlos.</p>
+ <div class="panel"><div class="row"><div class="upload"><b>Selecciona tus facturas PDF</b><br><span class="muted">Puedes elegir varios archivos a la vez</span><br><input id="invoiceFiles" type="file" accept="application/pdf,.pdf" multiple></div><button class="btn" id="readInvoices">Leer facturas</button></div><div class="status" id="invoiceStatus"></div></div>
+ <div class="panel"><div class="row" style="justify-content:space-between"><h3>Datos extraídos</h3><button class="btn gold" id="exportInvoices" disabled>Descargar Excel (.xlsx)</button></div><div class="tablewrap"><table><thead><tr><th>Emisor</th><th>RFC</th><th>Fecha</th><th>Subtotal</th><th>IVA</th><th>Total</th><th>Concepto</th></tr></thead><tbody id="invoiceRows"><tr><td colspan="7" class="muted">Todavía no hay facturas procesadas.</td></tr></tbody></table></div><p class="muted">Los campos se pueden editar directamente en la tabla antes de exportar.</p></div>
+</section>
+
+<section id="dashboard" class="section">
+ <h2 class="section-title">Dashboard financiero interactivo</h2><p class="section-desc">Carga el Excel de facturas generado en la primera aplicación o un archivo compatible.</p>
+ <div class="panel"><div class="row"><div class="upload"><b>Importar archivo Excel o CSV</b><br><input type="file" id="dashFile" accept=".xlsx,.xls,.csv"></div><button class="btn secondary" id="sampleDash">Usar datos de ejemplo</button></div><div class="status" id="dashStatus">Para alimentar este módulo, importa el Excel de la App 1.</div></div>
+ <div class="kpis"><div class="kpi"><span>Total de documentos</span><strong id="kDocs">0</strong></div><div class="kpi"><span>Subtotal acumulado</span><strong id="kSub">$0.00</strong></div><div class="kpi"><span>IVA acumulado</span><strong id="kIva">$0.00</strong></div><div class="kpi"><span>Total registrado</span><strong id="kTotal">$0.00</strong></div></div>
+ <div class="panel"><div class="row"><label>Proveedor: <select id="providerFilter"><option value="">Todos</option></select></label><label>Mes: <select id="monthFilter"><option value="">Todos</option></select></label></div></div>
+ <div class="charts"><div class="chartbox"><h3>Gastos por proveedor</h3><canvas id="supplierChart"></canvas></div><div class="chartbox"><h3>Subtotal, IVA y total</h3><canvas id="amountChart"></canvas></div><div class="chartbox"><h3>Tendencia mensual</h3><canvas id="trendChart"></canvas></div></div>
+ <div class="note">Nota: las facturas suelen representar compras o gastos, no necesariamente ingresos. Este dashboard resume los importes de los documentos importados; clasifica cada movimiento contablemente antes de usarlo para decisiones reales.</div>
+</section>
+
+<section id="bancos" class="section">
+ <h2 class="section-title">Extractor de estados de cuenta bancarios</h2><p class="section-desc">Carga un estado de cuenta en PDF para identificar movimientos y exportarlos a Excel.</p>
+ <div class="panel"><div class="row"><div class="upload"><b>Selecciona un estado de cuenta PDF</b><br><span class="muted">Se recomienda un PDF con texto seleccionable</span><br><input type="file" id="bankFile" accept="application/pdf,.pdf"></div><button class="btn" id="readBank">Leer estado de cuenta</button></div><div class="status" id="bankStatus"></div></div>
+ <div class="panel"><div class="row" style="justify-content:space-between"><h3>Movimientos identificados</h3><button class="btn gold" id="exportBank" disabled>Descargar Excel (.xlsx)</button></div><div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Descripción / Concepto</th><th>Cargos / Retiros</th><th>Abonos / Depósitos</th><th>Saldo</th></tr></thead><tbody id="bankRows"><tr><td colspan="5" class="muted">Todavía no hay movimientos procesados.</td></tr></tbody></table></div><p class="muted">Revisa los movimientos detectados. Los formatos bancarios varían y podrían requerir correcciones manuales.</p></div>
+</section>
+</main>
+<footer>ContaFlow AI · Plataforma demostrativa de automatización contable · Verifica los datos antes de utilizarlos.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
+function showTab(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+async function pdfText(file){if(!window.pdfjsLib)throw new Error('No se pudo cargar el lector PDF. Revisa tu conexión a internet.');const data=await file.arrayBuffer();const pdf=await pdfjsLib.getDocument({data}).promise;let all='';for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i);const content=await page.getTextContent();all+=content.items.map(x=>x.str).join(' ')+'\\n';}return all;}
+function money(s){if(!s)return 0;return Number(String(s).replace(/[$,\\s]/g,''))||0;}
+function findAmount(text,labels){
+ const clean=text.replace(/\s+/g,' ');
+ for(const label of labels){
+  const re=new RegExp(label+'\\s*:?\\s*\\$?\\s*([0-9,]+(?:\\.\\d{1,2})?)','i');
+  const m=clean.match(re);
+  if(m)return money(m[1]);
+ }
+ return 0;
+}
+function extractInvoice(t,name){
+ const clean=t.replace(/\s+/g,' ').trim();
+ const rfc=(clean.match(/\b[A-Z&Ñ]{3,4}\d{6}[A-Z0-9]{3}\b/i)||[])[0]||'';
+ const date=(clean.match(/\b\d{4}-\d{2}-\d{2}\b/)||clean.match(/\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\b/)||[])[0]||'';
+ const subtotal=findAmount(clean,['SUBTOTAL','SUB TOTAL']);
+ const iva=findAmount(clean,['IVA(?:\\s*\\(\\s*16%\\s*\\))?','I\\.V\\.A\\.']);
+ const total=findAmount(clean,['TOTAL(?!\\s*DE\\s*IMPUESTOS)']);
+ const firstLine=t.split(/\n/).map(x=>x.trim()).find(Boolean)||'';
+ let issuer=clean.split(/FOLIO INTERNO\s*:/i)[0].split(/\bRFC\s*:/i)[0].trim();
+ if(!issuer)issuer=name.replace(/\.pdf$/i,'');
+ let concept='';
+ const descMatch=clean.match(/\b(?:Descripción|Descripcion|Concepto)\s+(.+?)\s+(?:Unitario|Importe)\b/i);
+ if(descMatch)concept=descMatch[1].trim();
+ if(!concept){
+   const productMatch=clean.match(/\b\d{8}\s+(.+?)\s+\$?\s*[0-9,]+(?:\.\d{1,2})?/i);
+   if(productMatch)concept=productMatch[1].trim();
+ }
+ if(!concept)concept='No identificado';
+ return {Emisor:issuer.slice(0,120),RFC:rfc,Fecha:date,Subtotal:subtotal,IVA:iva,Total:total,Concepto:concept.slice(0,180)};
+}
+let invoiceData=[];
+function renderInvoices(){const body=document.getElementById('invoiceRows');body.innerHTML='';invoiceData.forEach((r,i)=>{const tr=document.createElement('tr');['Emisor','RFC','Fecha','Subtotal','IVA','Total','Concepto'].forEach(k=>{const td=document.createElement('td'),inp=document.createElement('input');inp.value=r[k]??'';inp.addEventListener('change',()=>{r[k]=['Subtotal','IVA','Total'].includes(k)?money(inp.value):inp.value;});td.appendChild(inp);tr.appendChild(td);});body.appendChild(tr);});document.getElementById('exportInvoices').disabled=!invoiceData.length;}
+document.getElementById('readInvoices').onclick=async()=>{const files=[...document.getElementById('invoiceFiles').files];const status=document.getElementById('invoiceStatus');if(!files.length){status.textContent='Selecciona al menos un archivo PDF.';return;}invoiceData=[];status.textContent='Procesando documentos…';for(const f of files){try{const t=await pdfText(f);invoiceData.push(extractInvoice(t,f.name));}catch(e){status.textContent='Error: '+e.message;}}renderInvoices();status.textContent=`Proceso terminado. Se identificaron ${invoiceData.length} factura(s). Revisa los campos antes de exportar.`;};
+document.getElementById('exportInvoices').onclick=()=>exportXlsx(invoiceData,'ContaFlow_Facturas.xlsx');
+function exportXlsx(data,name){if(!window.XLSX){alert('No se pudo cargar Excel. Revisa tu conexión.');return;}const ws=XLSX.utils.json_to_sheet(data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Datos');XLSX.writeFile(wb,name);}
+let bankData=[];
+function extractBank(t){const out=[];const lines=t.split(/\\n/).map(x=>x.trim()).filter(Boolean);const dateRe=/^(\\d{1,2}[\\/.-]\\d{1,2}(?:[\\/.-]\\d{2,4})?)/;for(const line of lines){const dm=line.match(dateRe);if(!dm)continue;const nums=[...line.matchAll(/(?:\\$\\s*)?(-?[\\d,]+\\.\\d{2})/g)].map(m=>money(m[1]));if(!nums.length)continue;const desc=line.slice(dm[0].length).replace(/(?:\\$\\s*)?-?[\\d,]+\\.\\d{2}/g,'').trim();let cargo=0,abono=0,saldo=0;if(nums.length>=3){cargo=nums[0];abono=nums[1];saldo=nums[2];}else if(nums.length===2){cargo=nums[0];saldo=nums[1];}else{cargo=nums[0];}out.push({Fecha:dm[1],Descripcion:desc||'Movimiento bancario',Cargos:cargo>0?cargo:0,Abonos:abono,Saldo:saldo});}return out;}
+function renderBank(){const body=document.getElementById('bankRows');body.innerHTML='';bankData.forEach(r=>{const tr=document.createElement('tr');['Fecha','Descripcion','Cargos','Abonos','Saldo'].forEach(k=>{const td=document.createElement('td'),inp=document.createElement('input');inp.value=r[k]??'';inp.addEventListener('change',()=>r[k]=['Cargos','Abonos','Saldo'].includes(k)?money(inp.value):inp.value);td.appendChild(inp);tr.appendChild(td);});body.appendChild(tr);});document.getElementById('exportBank').disabled=!bankData.length;}
+document.getElementById('readBank').onclick=async()=>{const f=document.getElementById('bankFile').files[0],s=document.getElementById('bankStatus');if(!f){s.textContent='Selecciona un archivo PDF.';return;}s.textContent='Leyendo estado de cuenta…';try{const t=await pdfText(f);bankData=extractBank(t);renderBank();s.textContent=`Se identificaron ${bankData.length} posible(s) movimiento(s). Revisa y corrige los datos antes de exportar.`;if(!bankData.length)s.textContent='No se detectaron movimientos con el formato esperado. Puede ser un PDF escaneado o usar otro diseño.';}catch(e){s.textContent='Error: '+e.message;}};
+document.getElementById('exportBank').onclick=()=>exportXlsx(bankData,'ContaFlow_Estado_de_Cuenta.xlsx');
+let dashData=[],charts={};
+function fmt(n){return Number(n||0).toLocaleString('es-MX',{style:'currency',currency:'MXN'});}
+function normRow(r){const get=(...keys)=>{for(const k of keys){const found=Object.keys(r).find(x=>x.toLowerCase().trim()===k.toLowerCase());if(found!==undefined)return r[found];}return '';};return {Emisor:String(get('Emisor','Proveedor')||'Sin proveedor'),Fecha:String(get('Fecha')||''),Subtotal:money(get('Subtotal')),IVA:money(get('IVA')),Total:money(get('Total'))};}
+function updateDashboard(){const provider=document.getElementById('providerFilter').value,month=document.getElementById('monthFilter').value;const data=dashData.filter(r=>(!provider||r.Emisor===provider)&&(!month||(r.Fecha||'').includes(month)));const sum=k=>data.reduce((a,r)=>a+(Number(r[k])||0),0);document.getElementById('kDocs').textContent=data.length;document.getElementById('kSub').textContent=fmt(sum('Subtotal'));document.getElementById('kIva').textContent=fmt(sum('IVA'));document.getElementById('kTotal').textContent=fmt(sum('Total'));
+ const by={};data.forEach(r=>by[r.Emisor]=(by[r.Emisor]||0)+r.Total);const monthly={};data.forEach(r=>{const m=(r.Fecha.match(/\\d{1,2}[\\/.-](\\d{1,2})[\\/.-](\\d{2,4})/)||[]);const key=m.length?m[2]+'/'+m[1]:'Sin fecha';monthly[key]=(monthly[key]||0)+r.Total;});
+ Object.values(charts).forEach(c=>c.destroy());if(!window.Chart)return;
+ charts.sup=new Chart(document.getElementById('supplierChart'),{type:'bar',data:{labels:Object.keys(by),datasets:[{label:'Total',data:Object.values(by),backgroundColor:'#d5b95e'}]},options:{responsive:true,plugins:{legend:{display:false}}}});
+ charts.amt=new Chart(document.getElementById('amountChart'),{type:'doughnut',data:{labels:['Subtotal','IVA'],datasets:[{data:[sum('Subtotal'),sum('IVA')],backgroundColor:['#183d5d','#d5b95e']}]},options:{responsive:true}});
+ charts.trend=new Chart(document.getElementById('trendChart'),{type:'line',data:{labels:Object.keys(monthly),datasets:[{label:'Total por mes',data:Object.values(monthly),borderColor:'#183d5d',backgroundColor:'#d5b95e',tension:.3}]},options:{responsive:true}});
+}
+function loadDash(rows){dashData=rows.map(normRow);const p=document.getElementById('providerFilter'),m=document.getElementById('monthFilter');p.innerHTML='<option value="">Todos</option>';[...new Set(dashData.map(r=>r.Emisor))].forEach(x=>p.add(new Option(x,x)));m.innerHTML='<option value="">Todos</option>';[...new Set(dashData.map(r=>(r.Fecha.match(/\\d{1,2}[\\/.-](\\d{1,2})[\\/.-](\\d{2,4})/)||[]).slice(1).reverse().join('-')).filter(Boolean))].forEach(x=>m.add(new Option(x,x)));updateDashboard();}
+document.getElementById('providerFilter').onchange=updateDashboard;document.getElementById('monthFilter').onchange=updateDashboard;
+document.getElementById('dashFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let rows;if(f.name.toLowerCase().endsWith('.csv')){const txt=await f.text();const lines=txt.split(/\\r?\\n/).filter(Boolean),headers=lines.shift().split(',');rows=lines.map(l=>Object.fromEntries(l.split(',').map((v,i)=>[headers[i],v])));}else{const data=await f.arrayBuffer(),wb=XLSX.read(data);rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);}loadDash(rows);document.getElementById('dashStatus').textContent=`Se importaron ${rows.length} registros.`;}catch(err){document.getElementById('dashStatus').textContent='No se pudo leer el archivo. Verifica que tenga las columnas de la App 1.';}};
+document.getElementById('sampleDash').onclick=()=>{loadDash([{Emisor:'Proveedor A',Fecha:'05/01/2026',Subtotal:1200,IVA:192,Total:1392},{Emisor:'Proveedor B',Fecha:'18/01/2026',Subtotal:850,IVA:136,Total:986},{Emisor:'Proveedor A',Fecha:'12/02/2026',Subtotal:2100,IVA:336,Total:2436},{Emisor:'Proveedor C',Fecha:'20/02/2026',Subtotal:600,IVA:96,Total:696}]);document.getElementById('dashStatus').textContent='Se cargaron datos ilustrativos. No representan operaciones reales.';};
+</script>
+</body></html>
